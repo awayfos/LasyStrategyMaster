@@ -1,44 +1,44 @@
-# 🔧 Guia de Setup Git e GitHub
+﻿# ðŸ”§ Guia de Setup Git e GitHub
 
-## Pré-requisito: Instalar Git
+## PrÃ©-requisito: Instalar Git
 
-Se o Git não estiver instalado, baixe e instale:
+Se o Git nÃ£o estiver instalado, baixe e instale:
 - **Windows**: https://git-scm.com/download/win
-- Após instalar, reinicie o terminal
+- ApÃ³s instalar, reinicie o terminal
 
-## Opção 1: Script Automático (Recomendado)
+## OpÃ§Ã£o 1: Script AutomÃ¡tico (Recomendado)
 
-1. **Instale o Git** (se ainda não tiver)
+1. **Instale o Git** (se ainda nÃ£o tiver)
 
 2. **Execute o script**:
 ```powershell
 .\setup-git.ps1
 ```
 
-O script irá:
-- ✅ Configurar o token GitHub
-- ✅ Inicializar o repositório
-- ✅ Criar o commit inicial
-- ✅ Preparar para push
+O script irÃ¡:
+- âœ… Configurar o token GitHub
+- âœ… Inicializar o repositÃ³rio
+- âœ… Criar o commit inicial
+- âœ… Preparar para push
 
-3. **Crie o repositório no GitHub**:
+3. **Crie o repositÃ³rio no GitHub**:
    - Acesse: https://github.com/new
    - Nome: `LasyStrategyMaster` (ou outro de sua escolha)
-   - **NÃO** inicialize com README, .gitignore ou license
+   - **NÃƒO** inicialize com README, .gitignore ou license
 
-4. **Conecte e faça push**:
+4. **Conecte e faÃ§a push**:
 ```powershell
-# Substitua USERNAME pelo seu usuário GitHub
-git remote add origin https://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@github.com/USERNAME/LasyStrategyMaster.git
+# Substitua USERNAME pelo seu usuÃ¡rio GitHub
+git remote add origin https://YOUR_GITHUB_TOKEN_HERE@github.com/USERNAME/LasyStrategyMaster.git
 git branch -M main
 git push -u origin main
 ```
 
-## Opção 2: Manual
+## OpÃ§Ã£o 2: Manual
 
-### 1. Configurar variável de ambiente
+### 1. Configurar variÃ¡vel de ambiente
 ```powershell
-$env:GITHUB_TOKEN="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"
+$env:GITHUB_TOKEN="YOUR_GITHUB_TOKEN_HERE"
 ```
 
 ### 2. Inicializar Git
@@ -56,39 +56,39 @@ git commit -m "Initial commit: LasyStrategyMaster"
 
 ### 4. Conectar ao GitHub
 ```powershell
-# Crie o repositório no GitHub primeiro, depois:
-git remote add origin https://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@github.com/USERNAME/REPO.git
+# Crie o repositÃ³rio no GitHub primeiro, depois:
+git remote add origin https://YOUR_GITHUB_TOKEN_HERE@github.com/USERNAME/REPO.git
 git branch -M main
 git push -u origin main
 ```
 
-## 🔒 Segurança
+## ðŸ”’ SeguranÃ§a
 
-⚠️ **IMPORTANTE**: 
-- O token está no script apenas para facilitar
-- Após o primeiro push, considere remover o token do script
+âš ï¸ **IMPORTANTE**: 
+- O token estÃ¡ no script apenas para facilitar
+- ApÃ³s o primeiro push, considere remover o token do script
 - Use GitHub Secrets para CI/CD
-- Nunca faça commit do token no código
+- Nunca faÃ§a commit do token no cÃ³digo
 
-## ✅ Verificação
+## âœ… VerificaÃ§Ã£o
 
-Após o push, verifique:
-- ✅ Repositório criado no GitHub
-- ✅ Todos os arquivos foram enviados
-- ✅ README.md está visível
-- ✅ .gitignore está funcionando (node_modules não aparece)
+ApÃ³s o push, verifique:
+- âœ… RepositÃ³rio criado no GitHub
+- âœ… Todos os arquivos foram enviados
+- âœ… README.md estÃ¡ visÃ­vel
+- âœ… .gitignore estÃ¡ funcionando (node_modules nÃ£o aparece)
 
-## 🚀 Próximos Passos
+## ðŸš€ PrÃ³ximos Passos
 
-1. Configure GitHub Actions secrets (se necessário)
-2. Configure Vercel para deploy automático
-3. Adicione colaboradores (se aplicável)
+1. Configure GitHub Actions secrets (se necessÃ¡rio)
+2. Configure Vercel para deploy automÃ¡tico
+3. Adicione colaboradores (se aplicÃ¡vel)
 
 ---
 
 **Problemas?** Verifique:
-- Git está instalado: `git --version`
-- Token está válido
-- Repositório foi criado no GitHub
-- URL do remote está correta
+- Git estÃ¡ instalado: `git --version`
+- Token estÃ¡ vÃ¡lido
+- RepositÃ³rio foi criado no GitHub
+- URL do remote estÃ¡ correta
 

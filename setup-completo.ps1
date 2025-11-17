@@ -1,4 +1,4 @@
-# Script Completo de Setup - LasyStrategyMaster
+﻿# Script Completo de Setup - LasyStrategyMaster
 # Este script faz TUDO automaticamente quando possivel
 
 Write-Host ""
@@ -8,7 +8,7 @@ Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
 # Configurar token
-$env:GITHUB_TOKEN = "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"
+$env:GITHUB_TOKEN = "YOUR_GITHUB_TOKEN_HERE"
 Write-Host "[OK] Token GitHub configurado" -ForegroundColor Green
 
 # Solicitar username do GitHub

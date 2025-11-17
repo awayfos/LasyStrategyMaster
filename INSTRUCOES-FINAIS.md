@@ -1,75 +1,75 @@
-# ✅ Status do Setup Automático
+﻿# âœ… Status do Setup AutomÃ¡tico
 
-## O que JÁ foi feito automaticamente:
+## O que JÃ foi feito automaticamente:
 
-✅ **Token GitHub configurado** na variável de ambiente  
-✅ **Todos os arquivos do projeto criados** (100+ arquivos)  
-✅ **Scripts de automação criados**  
-✅ **.gitignore configurado** para proteger tokens  
-✅ **Estrutura completa do projeto pronta**
+âœ… **Token GitHub configurado** na variÃ¡vel de ambiente  
+âœ… **Todos os arquivos do projeto criados** (100+ arquivos)  
+âœ… **Scripts de automaÃ§Ã£o criados**  
+âœ… **.gitignore configurado** para proteger tokens  
+âœ… **Estrutura completa do projeto pronta**
 
 ## O que FALTA (requer Git instalado):
 
-❌ **Git não está instalado** no sistema
+âŒ **Git nÃ£o estÃ¡ instalado** no sistema
 
-## 🚀 Solução Rápida:
+## ðŸš€ SoluÃ§Ã£o RÃ¡pida:
 
-### Opção 1: Instalar Git e Executar Script Automático
+### OpÃ§Ã£o 1: Instalar Git e Executar Script AutomÃ¡tico
 
 1. **Instale o Git** (2 minutos):
    - Baixe: https://git-scm.com/download/win
-   - Execute o instalador (use opções padrão)
+   - Execute o instalador (use opÃ§Ãµes padrÃ£o)
    - **Reinicie o terminal/PowerShell**
 
-2. **Execute o script automático**:
+2. **Execute o script automÃ¡tico**:
    ```powershell
    .\auto-setup-git.ps1
    ```
 
-   O script fará TUDO automaticamente:
-   - ✅ Detecta o Git
-   - ✅ Inicializa repositório
-   - ✅ Adiciona todos os arquivos
-   - ✅ Cria commit inicial
-   - ✅ Prepara para push
+   O script farÃ¡ TUDO automaticamente:
+   - âœ… Detecta o Git
+   - âœ… Inicializa repositÃ³rio
+   - âœ… Adiciona todos os arquivos
+   - âœ… Cria commit inicial
+   - âœ… Prepara para push
 
-3. **Crie o repositório no GitHub**:
+3. **Crie o repositÃ³rio no GitHub**:
    - Acesse: https://github.com/new
    - Nome: `LasyStrategyMaster`
-   - **NÃO** marque nenhuma opção (README, .gitignore, license)
+   - **NÃƒO** marque nenhuma opÃ§Ã£o (README, .gitignore, license)
    - Clique em "Create repository"
 
-4. **Execute (substitua USERNAME pelo seu usuário GitHub)**:
+4. **Execute (substitua USERNAME pelo seu usuÃ¡rio GitHub)**:
    ```powershell
-   git remote add origin https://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@github.com/USERNAME/LasyStrategyMaster.git
+   git remote add origin https://YOUR_GITHUB_TOKEN_HERE@github.com/USERNAME/LasyStrategyMaster.git
    git branch -M main
    git push -u origin main
    ```
 
-### Opção 2: Me Informe Seu Username do GitHub
+### OpÃ§Ã£o 2: Me Informe Seu Username do GitHub
 
-Se você me informar seu **username do GitHub**, eu posso:
-- ✅ Criar os comandos completos prontos para copiar/colar
-- ✅ Preparar tudo para você só executar
-
----
-
-## 📊 Resumo do que foi criado:
-
-- ✅ **100+ arquivos** do projeto completo
-- ✅ **Estrutura completa** Next.js + Supabase + Kirvano
-- ✅ **Workers automatizados** (6 workers)
-- ✅ **API Routes** completas (7 rotas)
-- ✅ **Frontend Dark Neon** completo
-- ✅ **Database Schema** SQL completo
-- ✅ **Configuração Vercel** pronta
-- ✅ **GitHub Actions** CI/CD configurado
-- ✅ **Documentação completa** (README, SETUP, etc)
-
-**Tudo está pronto! Só falta o Git instalado para fazer o commit e push.**
+Se vocÃª me informar seu **username do GitHub**, eu posso:
+- âœ… Criar os comandos completos prontos para copiar/colar
+- âœ… Preparar tudo para vocÃª sÃ³ executar
 
 ---
 
-**Token configurado na sessão atual:** ✅  
-**Próximo passo:** Instalar Git e executar `.\auto-setup-git.ps1`
+## ðŸ“Š Resumo do que foi criado:
+
+- âœ… **100+ arquivos** do projeto completo
+- âœ… **Estrutura completa** Next.js + Supabase + Kirvano
+- âœ… **Workers automatizados** (6 workers)
+- âœ… **API Routes** completas (7 rotas)
+- âœ… **Frontend Dark Neon** completo
+- âœ… **Database Schema** SQL completo
+- âœ… **ConfiguraÃ§Ã£o Vercel** pronta
+- âœ… **GitHub Actions** CI/CD configurado
+- âœ… **DocumentaÃ§Ã£o completa** (README, SETUP, etc)
+
+**Tudo estÃ¡ pronto! SÃ³ falta o Git instalado para fazer o commit e push.**
+
+---
+
+**Token configurado na sessÃ£o atual:** âœ…  
+**PrÃ³ximo passo:** Instalar Git e executar `.\auto-setup-git.ps1`
 

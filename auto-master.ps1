@@ -1,4 +1,4 @@
-# Master Script - LasyStrategyMaster
+﻿# Master Script - LasyStrategyMaster
 # Sistema de Automacao Completo
 
 param(
@@ -112,7 +112,7 @@ if ($gitInstalled) {
     Write-Host "[4/6] Configurando Git..." -ForegroundColor Cyan
     
     # Configurar token
-    $env:GITHUB_TOKEN = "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"
+    $env:GITHUB_TOKEN = "YOUR_GITHUB_TOKEN_HERE"
     Write-Host "  [OK] Token GitHub configurado" -ForegroundColor Green
     
     # Obter username
@@ -210,7 +210,7 @@ if (-not $gitInstalled) {
     $pendentes += "Instalar Git: https://git-scm.com/download/win"
 }
 
-if (-not $envExists -or (Test-Path ".env.local" -and (Get-Content ".env.local" -Raw) -match "your_supabase")) {
+if (-not $envExists -or ((Test-Path ".env.local") -and (Get-Content ".env.local" -Raw) -match "your_supabase")) {
     $pendentes += "Configurar .env.local com credenciais do Supabase"
 }
 

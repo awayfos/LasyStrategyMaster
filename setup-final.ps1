@@ -1,4 +1,4 @@
-# Setup Final - LasyStrategyMaster
+﻿# Setup Final - LasyStrategyMaster
 # Execute: .\setup-final.ps1 seu-username-github
 
 param(
@@ -7,7 +7,7 @@ param(
 )
 
 # Configurar token
-$env:GITHUB_TOKEN = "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"
+$env:GITHUB_TOKEN = "YOUR_GITHUB_TOKEN_HERE"
 
 # Se username nao fornecido, tentar ler do arquivo de config
 if ([string]::IsNullOrWhiteSpace($githubUsername)) {

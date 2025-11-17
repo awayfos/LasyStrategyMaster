@@ -1,6 +1,6 @@
-# 📋 Comandos Prontos para Copiar/Colar
+﻿# ðŸ“‹ Comandos Prontos para Copiar/Colar
 
-## Após Instalar o Git:
+## ApÃ³s Instalar o Git:
 
 ### 1. Inicializar e Configurar
 ```powershell
@@ -17,12 +17,12 @@ git commit -m "Initial commit: LasyStrategyMaster - Complete trading signals sys
 
 ### 3. Conectar ao GitHub (SUBSTITUA USERNAME)
 ```powershell
-git remote add origin https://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@github.com/USERNAME/LasyStrategyMaster.git
+git remote add origin https://YOUR_GITHUB_TOKEN_HERE@github.com/USERNAME/LasyStrategyMaster.git
 git branch -M main
 git push -u origin main
 ```
 
-## 🎯 Ou Execute o Script Automático:
+## ðŸŽ¯ Ou Execute o Script AutomÃ¡tico:
 
 ```powershell
 .\auto-setup-git.ps1
@@ -32,7 +32,7 @@ O script faz os passos 1 e 2 automaticamente!
 
 ---
 
-## 💡 Dica:
+## ðŸ’¡ Dica:
 
-Se você me informar seu **username do GitHub**, eu crio os comandos personalizados para você!
+Se vocÃª me informar seu **username do GitHub**, eu crio os comandos personalizados para vocÃª!
 
