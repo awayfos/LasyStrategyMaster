@@ -1,0 +1,5 @@
+# Configuracao GitHub
+# Edite este arquivo com seu username do GitHub
+
+GITHUB_USERNAME=seu-username-aqui
+
