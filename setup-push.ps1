@@ -116,3 +116,6 @@ if ($LASTEXITCODE -eq 0) {
     Write-Host "Verifique e tente novamente" -ForegroundColor Cyan
 }
 
+
+
+

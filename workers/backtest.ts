@@ -3,7 +3,15 @@
  * Executes automated backtests on strategies
  */
 
-import { supabaseAdmin } from '@/config/supabase'
+import { createSupabaseServiceClient } from '@/config/supabase'
+
+const getSupabaseAdmin = () => {
+  try {
+    return createSupabaseServiceClient()
+  } catch {
+    return null as any
+  }
+}
 import type { Database } from '@/config/supabase'
 
 type Strategy = Database['public']['Tables']['strategies']['Row']
@@ -60,7 +68,10 @@ export class BacktestWorker {
   private async runBacktests() {
     try {
       // Get all active strategies
-      const { data: strategies, error } = await supabaseAdmin
+      const supabase = getSupabaseAdmin()
+      if (!supabase) return
+
+      const { data: strategies, error } = await supabase
         .from('strategies')
         .select('*')
         .eq('is_active', true)
@@ -90,11 +101,11 @@ export class BacktestWorker {
     try {
       console.log(`Running backtest for strategy: ${strategy.name}`)
 
-      // Get closed signals for this strategy from last 30 days
-      const thirtyDaysAgo = new Date()
-      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
+        // Get closed signals for this strategy from last 30 days
+        const thirtyDaysAgo = new Date()
+        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
 
-      const { data: signals, error } = await supabaseAdmin
+        const { data: signals, error } = await supabase
         .from('signals')
         .select('*')
         .eq('strategy_id', strategy.id)
@@ -116,7 +127,7 @@ export class BacktestWorker {
       const result = this.calculateBacktestResults(strategy.id, signals)
 
       // Save results to accuracy table
-      await this.saveBacktestResults(result)
+      await this.saveBacktestResults(result, supabase)
 
       // Update strategy with latest accuracy
       await supabaseAdmin
@@ -195,9 +206,11 @@ export class BacktestWorker {
     }
   }
 
-  private async saveBacktestResults(result: BacktestResult) {
+  private async saveBacktestResults(result: BacktestResult, supabase: any) {
     try {
-      await supabaseAdmin.from('accuracy').insert({
+      if (!supabase) return
+
+      await supabase.from('accuracy').insert({
         strategy_id: result.strategyId,
         total_signals: result.totalSignals,
         successful_signals: result.successfulSignals,
@@ -213,7 +226,10 @@ export class BacktestWorker {
   }
 
   async runBacktestForStrategy(strategyId: string) {
-    const { data: strategy } = await supabaseAdmin
+    const supabase = getSupabaseAdmin()
+    if (!supabase) return
+
+    const { data: strategy } = await supabase
       .from('strategies')
       .select('*')
       .eq('id', strategyId)

@@ -3,7 +3,15 @@
  * Automatically adjusts QSC Engine based on accuracy
  */
 
-import { supabaseAdmin } from '@/config/supabase'
+import { createSupabaseServiceClient } from '@/config/supabase'
+
+const getSupabaseAdmin = () => {
+  try {
+    return createSupabaseServiceClient()
+  } catch {
+    return null as any
+  }
+}
 import type { Database } from '@/config/supabase'
 
 type Strategy = Database['public']['Tables']['strategies']['Row']
@@ -43,7 +51,10 @@ export class AutoAdjustWorker {
   private async adjustStrategies() {
     try {
       // Get all active strategies
-      const { data: strategies, error } = await supabaseAdmin
+      const supabase = getSupabaseAdmin()
+      if (!supabase) return
+
+      const { data: strategies, error } = await supabase
         .from('strategies')
         .select('*')
         .eq('is_active', true)
@@ -61,7 +72,7 @@ export class AutoAdjustWorker {
       const sevenDaysAgo = new Date()
       sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7)
 
-      const { data: accuracyData } = await supabaseAdmin
+      const { data: accuracyData } = await supabase
         .from('accuracy')
         .select('*')
         .gte('period_start', sevenDaysAgo.toISOString())
@@ -135,11 +146,11 @@ export class AutoAdjustWorker {
         adjusted = true
       }
 
-      // Update strategy if adjusted
-      if (adjusted) {
-        await supabaseAdmin
-          .from('strategies')
-          .update({
+        // Update strategy if adjusted
+        if (adjusted) {
+          await supabase
+            .from('strategies')
+            .update({
             qsc_engine_config: newConfig,
           })
           .eq('id', strategy.id)

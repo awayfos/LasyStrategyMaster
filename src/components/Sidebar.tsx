@@ -12,6 +12,8 @@ import {
   Settings,
   Menu,
   X,
+  Award,
+  Wallet,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -19,6 +21,9 @@ const navigation = [
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Signals', href: '/dashboard/signals', icon: TrendingUp },
   { name: 'Charts', href: '/dashboard/charts', icon: BarChart3 },
+  { name: 'Accuracy', href: '/dashboard/accuracy', icon: BarChart3 },
+  { name: 'XP & Levels', href: '/dashboard/xp', icon: Award },
+  { name: 'Wallet', href: '/dashboard/wallet', icon: Wallet },
   { name: 'VIP', href: '/dashboard/vip', icon: Crown },
   { name: 'Profile', href: '/dashboard/profile', icon: User },
   { name: 'Settings', href: '/dashboard/settings', icon: Settings },

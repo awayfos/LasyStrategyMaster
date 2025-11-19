@@ -3,7 +3,17 @@
  * Monitors assets and generates raw signals
  */
 
-import { supabaseAdmin } from '@/config/supabase'
+import { createSupabaseServiceClient } from '@/config/supabase'
+
+// Get admin client
+const getSupabaseAdmin = () => {
+  try {
+    return createSupabaseServiceClient()
+  } catch {
+    // Fallback for development
+    return null as any
+  }
+}
 import type { Database } from '@/config/supabase'
 
 type Signal = Database['public']['Tables']['signals']['Insert']
@@ -108,7 +118,13 @@ export class SignalScanner {
     const signals: Signal[] = []
 
     // Get active strategies
-    const { data: strategies } = await supabaseAdmin
+    const supabase = getSupabaseAdmin()
+    if (!supabase) {
+      console.warn('Supabase admin client not available')
+      return
+    }
+
+    const { data: strategies } = await supabase
       .from('strategies')
       .select('*')
       .eq('is_active', true)
@@ -185,7 +201,7 @@ export class SignalScanner {
     const batch = this.signalQueue.splice(0, 10) // Process in batches
 
     try {
-      const { error } = await supabaseAdmin
+      const { error } = await supabase
         .from('signals')
         .insert(batch)
 

@@ -3,7 +3,15 @@
  * Organizes signals by asset, timeframe, and strategy
  */
 
-import { supabaseAdmin } from '@/config/supabase'
+import { createSupabaseServiceClient } from '@/config/supabase'
+
+const getSupabaseAdmin = () => {
+  try {
+    return createSupabaseServiceClient()
+  } catch {
+    return null as any
+  }
+}
 import type { Database } from '@/config/supabase'
 
 type Signal = Database['public']['Tables']['signals']['Row']
@@ -50,7 +58,10 @@ export class SignalPairing {
   private async processPairing() {
     try {
       // Get pending signals
-      const { data: signals, error } = await supabaseAdmin
+      const supabase = getSupabaseAdmin()
+      if (!supabase) return
+
+      const { data: signals, error } = await supabase
         .from('signals')
         .select('*')
         .eq('status', 'pending')
@@ -137,9 +148,9 @@ export class SignalPairing {
       // Update signals with pairing metadata
       const signalIds = uniqueSignals.map(s => s.id)
       
-      await supabaseAdmin
-        .from('signals')
-        .update({
+        await supabase
+          .from('signals')
+          .update({
           metadata: {
             paired: true,
             pair_key: `${pair.asset}-${pair.timeframe}-${pair.strategyId}`,

@@ -3,7 +3,15 @@
  * Ensures consistency between realtime data and database
  */
 
-import { supabaseAdmin } from '@/config/supabase'
+import { createSupabaseServiceClient } from '@/config/supabase'
+
+const getSupabaseAdmin = () => {
+  try {
+    return createSupabaseServiceClient()
+  } catch {
+    return null as any
+  }
+}
 import type { Database } from '@/config/supabase'
 
 type Signal = Database['public']['Tables']['signals']['Row']
@@ -67,7 +75,10 @@ export class ReconcileWorker {
       const oneDayAgo = new Date()
       oneDayAgo.setHours(oneDayAgo.getHours() - 24)
 
-      const { data: staleSignals, error } = await supabaseAdmin
+      const supabase = getSupabaseAdmin()
+      if (!supabase) return
+
+      const { data: staleSignals, error } = await supabase
         .from('signals')
         .select('*')
         .eq('status', 'active')
@@ -108,7 +119,7 @@ export class ReconcileWorker {
 
       const validStrategyIds = new Set(strategies.map(s => s.id))
 
-      const { data: orphanedSignals } = await supabaseAdmin
+      const { data: orphanedSignals } = await supabase
         .from('signals')
         .select('*')
         .not('strategy_id', 'is', null)
@@ -121,7 +132,7 @@ export class ReconcileWorker {
 
       if (orphaned.length > 0) {
         // Remove invalid strategy_id references
-        await supabaseAdmin
+        await supabase
           .from('signals')
           .update({ strategy_id: null })
           .in('id', orphaned.map(s => s.id))
@@ -136,7 +147,7 @@ export class ReconcileWorker {
   private async reconcileSignalStatuses() {
     try {
       // Get active signals
-      const { data: activeSignals, error } = await supabaseAdmin
+      const { data: activeSignals, error } = await supabase
         .from('signals')
         .select('*')
         .eq('status', 'active')
@@ -178,7 +189,7 @@ export class ReconcileWorker {
         }
 
         if (shouldClose) {
-          await supabaseAdmin
+          await supabase
             .from('signals')
             .update({
               status: 'closed',
@@ -209,7 +220,7 @@ export class ReconcileWorker {
   private async reconcileAccuracy() {
     try {
       // Get strategies with accuracy data
-      const { data: strategies } = await supabaseAdmin
+      const { data: strategies } = await supabase
         .from('strategies')
         .select('id, name')
 
@@ -217,7 +228,7 @@ export class ReconcileWorker {
 
       for (const strategy of strategies) {
         // Get all closed signals for this strategy
-        const { data: signals } = await supabaseAdmin
+        const { data: signals } = await supabase
           .from('signals')
           .select('*')
           .eq('strategy_id', strategy.id)
@@ -231,7 +242,7 @@ export class ReconcileWorker {
         const accuracy = (successfulSignals / totalSignals) * 100
 
         // Update strategy
-        await supabaseAdmin
+        await supabase
           .from('strategies')
           .update({
             accuracy_score: accuracy,

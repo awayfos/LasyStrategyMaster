@@ -1,15 +1,14 @@
 /**
- * Rate Limiting Utility
+ * Rate Limiting Utility - Optimized with Map and automatic cleanup
  */
 
-interface RateLimitStore {
-  [key: string]: {
-    count: number
-    resetAt: number
-  }
+interface RateLimitEntry {
+  count: number
+  resetAt: number
 }
 
-const store: RateLimitStore = {}
+// Use Map for better performance than object
+const store = new Map<string, RateLimitEntry>()
 
 export interface RateLimitOptions {
   maxRequests?: number
@@ -22,45 +21,56 @@ export function rateLimit(
 ): { allowed: boolean; remaining: number; resetAt: number } {
   const maxRequests = options.maxRequests || 100
   const windowMs = options.windowMs || 60000 // 1 minute
-
   const now = Date.now()
   const key = identifier
 
-  if (!store[key] || store[key].resetAt < now) {
-    store[key] = {
+  // Get or create entry
+  let entry = store.get(key)
+
+  // Reset if expired
+  if (!entry || entry.resetAt < now) {
+    entry = {
       count: 1,
       resetAt: now + windowMs,
     }
+    store.set(key, entry)
     return {
       allowed: true,
       remaining: maxRequests - 1,
-      resetAt: store[key].resetAt,
+      resetAt: entry.resetAt,
     }
   }
 
-  if (store[key].count >= maxRequests) {
+  // Check limit
+  if (entry.count >= maxRequests) {
     return {
       allowed: false,
       remaining: 0,
-      resetAt: store[key].resetAt,
+      resetAt: entry.resetAt,
     }
   }
 
-  store[key].count++
+  // Increment and update
+  entry.count++
+  store.set(key, entry)
+  
   return {
     allowed: true,
-    remaining: maxRequests - store[key].count,
-    resetAt: store[key].resetAt,
+    remaining: maxRequests - entry.count,
+    resetAt: entry.resetAt,
   }
 }
 
-// Cleanup old entries periodically
-setInterval(() => {
-  const now = Date.now()
-  for (const key in store) {
-    if (store[key].resetAt < now) {
-      delete store[key]
+// Optimized cleanup with Map iteration
+if (typeof setInterval !== 'undefined') {
+  setInterval(() => {
+    const now = Date.now()
+    for (const [key, entry] of store.entries()) {
+      if (entry.resetAt < now) {
+        store.delete(key)
+      }
     }
-  }
-}, 60000) // Cleanup every minute
+  }, 60000) // Cleanup every minute
+}
+
 

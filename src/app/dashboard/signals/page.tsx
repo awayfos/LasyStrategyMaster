@@ -3,11 +3,13 @@
 import { useState } from 'react'
 import { useSignals } from '@/hooks/useSignals'
 import { SignalCard } from '@/components/SignalCard'
-import { Filter } from 'lucide-react'
+import { CreateSignalModal } from '@/components/CreateSignalModal'
+import { Filter, Plus } from 'lucide-react'
 
 export default function SignalsPage() {
   const [statusFilter, setStatusFilter] = useState<string>('')
   const [assetFilter, setAssetFilter] = useState<string>('')
+  const [showCreateModal, setShowCreateModal] = useState(false)
   const { signals, loading } = useSignals({
     status: statusFilter || undefined,
     asset: assetFilter || undefined,
@@ -20,7 +22,19 @@ export default function SignalsPage() {
           <h1 className="text-3xl font-bold text-white mb-2">Signals</h1>
           <p className="text-gray-400">View and manage all trading signals</p>
         </div>
+        <button
+          onClick={() => setShowCreateModal(true)}
+          className="bg-neon-cyan hover:bg-neon-cyan/80 text-dark-bg font-semibold px-6 py-3 rounded-lg transition-all flex items-center gap-2"
+        >
+          <Plus size={20} />
+          Create Signal
+        </button>
       </div>
+
+      <CreateSignalModal
+        isOpen={showCreateModal}
+        onClose={() => setShowCreateModal(false)}
+      />
 
       {/* Filters */}
       <div className="bg-dark-card border border-dark-border rounded-lg p-4">

@@ -1,5 +1,7 @@
 'use client'
 
+import { memo } from 'react'
+
 import type { Signal } from '@/types'
 import { formatCurrency, formatPercentage, getSignalColor, getStatusColor } from '@/lib/utils'
 import { TrendingUp, TrendingDown, CheckCircle, XCircle, Clock } from 'lucide-react'
@@ -8,7 +10,7 @@ interface SignalCardProps {
   signal: Signal
 }
 
-export function SignalCard({ signal }: SignalCardProps) {
+function SignalCardComponent({ signal }: SignalCardProps) {
   const signalColor = getSignalColor(signal)
   const statusColor = getStatusColor(signal.status)
 
@@ -82,4 +84,7 @@ export function SignalCard({ signal }: SignalCardProps) {
     </div>
   )
 }
+
+// Memoize to prevent unnecessary re-renders
+export const SignalCard = memo(SignalCardComponent)
 

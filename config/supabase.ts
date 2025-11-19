@@ -1,6 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
 import { createClientComponentClient, createServerComponentClient } from '@supabase/ssr'
-import { cookies } from 'next/headers'
 
 // Types
 export interface Database {
@@ -173,10 +172,13 @@ export function createSupabaseClient() {
   return createClientComponentClient<Database>()
 }
 
-// Client for server components
+// Client for server components and API routes
+// This function works in both Server Components and API routes
+// It uses createServerComponentClient which automatically handles cookies
 export function createSupabaseServerClient() {
-  const cookieStore = cookies()
-  return createServerComponentClient<Database>({ cookies: () => cookieStore })
+  // createServerComponentClient automatically gets cookies from the request context
+  // It works in both Server Components and API routes
+  return createServerComponentClient<Database>()
 }
 
 // Service role client (server-side only, bypasses RLS)
@@ -193,7 +195,15 @@ export function createSupabaseServiceClient() {
 }
 
 // Admin client (for workers and background tasks)
-export const supabaseAdmin = createSupabaseServiceClient()
+// Only create if service role key is available
+export const supabaseAdmin = (() => {
+  try {
+    return createSupabaseServiceClient()
+  } catch {
+    // Return a mock client if service role key is not available
+    return null as any
+  }
+})()
 
 // Utility functions
 export async function getUser(userId: string) {

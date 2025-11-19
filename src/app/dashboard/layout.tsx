@@ -5,6 +5,7 @@ import { useStore } from '@/store/useStore'
 import { Sidebar } from '@/components/Sidebar'
 import { Header } from '@/components/Header'
 import { useRealtime } from '@/hooks/useRealtime'
+import { useSupabaseRealtime } from '@/hooks/useSupabaseRealtime'
 
 export default function DashboardLayout({
   children,
@@ -12,7 +13,8 @@ export default function DashboardLayout({
   children: React.ReactNode
 }) {
   const { setUser } = useStore()
-  useRealtime()
+  useRealtime() // WebSocket client
+  useSupabaseRealtime() // Supabase Realtime
 
   useEffect(() => {
     // Fetch user on mount

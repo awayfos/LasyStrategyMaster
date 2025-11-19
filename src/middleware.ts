@@ -2,15 +2,23 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 
+// Public routes that don't need authentication
+const publicRoutes = [
+  '/api/auth/login',
+  '/api/auth/register',
+  '/auth/login',
+  '/auth/register',
+  '/_next',
+  '/public',
+  '/favicon.ico',
+]
+
 export async function middleware(request: NextRequest) {
   const response = NextResponse.next()
+  const pathname = request.nextUrl.pathname
   
-  // Skip middleware for public routes
-  if (
-    request.nextUrl.pathname.startsWith('/api/auth') ||
-    request.nextUrl.pathname.startsWith('/_next') ||
-    request.nextUrl.pathname.startsWith('/public')
-  ) {
+  // Skip middleware for public routes (early return for performance)
+  if (publicRoutes.some(route => pathname.startsWith(route))) {
     return response
   }
 

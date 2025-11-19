@@ -79,17 +79,29 @@ export async function GET(request: NextRequest) {
 
     if (error) {
       console.error('Error fetching signals:', error)
-      return NextResponse.json({ error: 'Failed to fetch signals' }, { status: 500 })
+      return NextResponse.json(
+        { error: 'Failed to fetch signals', details: error.message },
+        { status: 500 }
+      )
     }
 
-    return NextResponse.json({
-      signals: data,
-      pagination: {
-        limit: limitParam,
-        offset,
-        total: data?.length || 0,
+    return NextResponse.json(
+      {
+        signals: data || [],
+        pagination: {
+          limit: limitParam,
+          offset,
+          total: data?.length || 0,
+        },
       },
-    })
+      {
+        headers: {
+          'Cache-Control': 'private, s-maxage=10, stale-while-revalidate=30',
+          'X-RateLimit-Remaining': String(limit.remaining),
+          'X-RateLimit-Reset': String(Math.ceil(limit.resetAt / 1000)),
+        },
+      }
+    )
   } catch (error) {
     console.error('GET /api/signals error:', error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })

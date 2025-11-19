@@ -3,7 +3,15 @@
  * Validates signals using Kirvano AI
  */
 
-import { supabaseAdmin } from '@/config/supabase'
+import { createSupabaseServiceClient } from '@/config/supabase'
+
+const getSupabaseAdmin = () => {
+  try {
+    return createSupabaseServiceClient()
+  } catch {
+    return null as any
+  }
+}
 import { callKirvanoValidation, validateSignalWithKirvano } from '@/config/kirvano'
 import type { Database } from '@/config/supabase'
 
@@ -51,7 +59,10 @@ export class KirvanoValidator {
 
     try {
       // Get signals that need validation
-      const { data: signals, error } = await supabaseAdmin
+      const supabase = getSupabaseAdmin()
+      if (!supabase) return
+
+      const { data: signals, error } = await supabase
         .from('signals')
         .select('*')
         .eq('kirvano_validated', false)
@@ -151,7 +162,7 @@ export class KirvanoValidator {
         }
       }
 
-      await supabaseAdmin
+      await supabase
         .from('signals')
         .update(updateData)
         .eq('id', signal.id)
@@ -160,9 +171,9 @@ export class KirvanoValidator {
 
       // If score is high, we might want to adjust strategy
       if (response.score >= 85 && signal.strategy_id) {
-        await this.adjustStrategyStrength(signal.strategy_id, true)
+        await this.adjustStrategyStrength(signal.strategy_id, true, supabase)
       } else if (response.score < 50 && signal.strategy_id) {
-        await this.adjustStrategyStrength(signal.strategy_id, false)
+        await this.adjustStrategyStrength(signal.strategy_id, false, supabase)
       }
 
     } catch (error) {
@@ -170,15 +181,18 @@ export class KirvanoValidator {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error'
 
       // Log error
-      const log: KirvanoLog = {
-        signal_id: signal.id,
-        request_data: request as any,
-        status: 'error',
-        error_message: errorMessage,
-        response_time_ms: responseTime,
-      }
+      const supabase = getSupabaseAdmin()
+      if (supabase) {
+        const log: KirvanoLog = {
+          signal_id: signal.id,
+          request_data: request as any,
+          status: 'error',
+          error_message: errorMessage,
+          response_time_ms: responseTime,
+        }
 
-      await supabaseAdmin.from('kirvano_logs').insert(log).catch(console.error)
+        await supabase.from('kirvano_logs').insert(log).catch(console.error)
+      }
 
       console.error(`Error validating signal ${signal.id}:`, error)
     } finally {
@@ -186,9 +200,11 @@ export class KirvanoValidator {
     }
   }
 
-  private async adjustStrategyStrength(strategyId: string, increase: boolean) {
+  private async adjustStrategyStrength(strategyId: string, increase: boolean, supabase: any) {
     try {
-      const { data: strategy } = await supabaseAdmin
+      if (!supabase) return
+
+      const { data: strategy } = await supabase
         .from('strategies')
         .select('qsc_engine_config')
         .eq('id', strategyId)
@@ -203,7 +219,7 @@ export class KirvanoValidator {
         ? Math.min(currentMinConfidence + 0.02, 0.95)
         : Math.max(currentMinConfidence - 0.01, 0.5)
 
-      await supabaseAdmin
+      await supabase
         .from('strategies')
         .update({
           qsc_engine_config: {
